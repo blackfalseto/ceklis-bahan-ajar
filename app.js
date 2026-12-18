@@ -5,7 +5,7 @@
   const STORAGE_KEY = 'ceklis_bahan_ajar_v1';
   const FIELDS = {
     bahanAjar: 'Bahan Ajar',
-    soalJawaban: 'Soal & Jawaban',
+    soalJawaban: 'Latihan & Jawaban',
     ulanganJawaban: 'Ulangan & Jawaban',
     variasiSoalJawaban: 'Variasi Soal & Jawaban'
   };
@@ -458,7 +458,7 @@
 
   function buildXlsx(){
     const headers = ['No','Kelas','Nama Sekolah','Nama Guru','Mata Pelajaran','Bab / Topik','Format Bahan',
-      'Bahan Ajar','Soal & Jawaban','Ulangan & Jawaban','Variasi Soal & Jawaban','Catatan'];
+      'Bahan Ajar','Latihan & Jawaban','Ulangan & Jawaban','Variasi Soal & Jawaban','Catatan'];
 
     const row1 = headers.map(h => ({ v:h, s:1 }));
     const dataRows = items.map((it, i) => {
