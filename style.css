@@ -70,6 +70,10 @@ td.kelas{font-weight:700; white-space:nowrap}
 td.mapel{white-space:nowrap}
 td.topik{font-weight:600; min-width:160px}
 td.catatan input{min-width:180px; padding:7px 9px; border-radius:8px}
+td.format-cell select{
+  padding:7px 9px; border-radius:8px; border:1px solid var(--line); background:#f8faff;
+  font-size:12.5px; font-weight:700; color:var(--brand-dark); min-width:150px;
+}
 
 .chk{
   appearance:none; -webkit-appearance:none; width:24px; height:24px; border-radius:7px;
@@ -164,6 +168,9 @@ td.catatan input{min-width:180px; padding:7px 9px; border-radius:8px}
   }
   tbody td.topik{font-weight:700; font-size:15px; color:var(--ink)}
   tbody td[data-label="Sekolah"]{font-weight:600}
+  tbody td.format-cell .format-sel{width:auto; min-width:150px; padding:9px 10px; font-size:13.5px; border-radius:9px}
+  tbody td[data-label="Format Bahan"]{font-weight:700; color:var(--brand-dark); font-size:13px}
+  tbody td[data-label="Format Bahan"]::before{content:"Format"}
   tbody td.mapel{white-space:normal}
 
   /* Baris 4 komponen ceklis jadi grid 2x2 */

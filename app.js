@@ -33,7 +33,7 @@
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
   function emptyItem(){
-    return { id: uid(), kelas:'', sekolah:'', guru:'', mapel:'', topik:'', catatan:'',
+    return { id: uid(), kelas:'', sekolah:'', guru:'', mapel:'', topik:'', format:'Softcopy', catatan:'',
       bahanAjar:false, soalJawaban:false, ulanganJawaban:false, variasiSoalJawaban:false,
       createdAt: Date.now() };
   }
@@ -46,7 +46,7 @@
     return items.filter(it => {
       if(fk && it.kelas !== fk) return false;
       if(q){
-        const hay = (it.kelas+' '+it.sekolah+' '+it.guru+' '+it.mapel+' '+it.topik+' '+it.catatan).toLowerCase();
+        const hay = (it.kelas+' '+it.sekolah+' '+it.guru+' '+it.mapel+' '+it.topik+' '+(it.format||'')+' '+it.catatan).toLowerCase();
         if(!hay.includes(q)) return false;
       }
       return true;
@@ -113,6 +113,11 @@
         <td data-label="Guru">${esc(it.guru)}</td>
         <td class="mapel" data-label="Mapel">${esc(it.mapel)}</td>
         <td class="topik" data-label="Bab / Topik">${esc(it.topik)}</td>
+        <td class="format-cell" data-label="Format Bahan">
+          <select data-field="format" class="format-sel">
+            ${['Softcopy','Hardcopy','Softcopy & Hardcopy'].map(v => `<option${(it.format||'Softcopy')===v?' selected':''}>${esc(v)}</option>`).join('')}
+          </select>
+        </td>
         ${CHECK_KEYS.map(k => `
           <td class="ctr${it[k]?' on':''}" data-label="${esc(FIELDS[k])}">
             <input type="checkbox" class="chk" data-field="${k}" ${it[k]?'checked':''} aria-label="${esc(FIELDS[k])}">
@@ -161,8 +166,9 @@
       const guru = document.getElementById('fGuru').value.trim();
       const mapel = document.getElementById('fMapel').value.trim();
       const topik = document.getElementById('fTopik').value.trim();
+      const format = document.getElementById('fFormat').value;
       if(!kelas || !sekolah || !guru || !mapel || !topik) return;
-      items.push({ ...emptyItem(), kelas, sekolah, guru, mapel, topik });
+      items.push({ ...emptyItem(), kelas, sekolah, guru, mapel, topik, format });
       save();
       this.reset();
       renderAll();
@@ -374,7 +380,7 @@
 </styleSheet>`;
 
   function buildXlsx(){
-    const headers = ['No','Kelas','Nama Sekolah','Nama Guru','Mata Pelajaran','Bab / Topik',
+    const headers = ['No','Kelas','Nama Sekolah','Nama Guru','Mata Pelajaran','Bab / Topik','Format Bahan',
       'Bahan Ajar','Soal & Jawaban','Ulangan & Jawaban','Variasi Soal & Jawaban','Catatan'];
 
     const row1 = headers.map(h => ({ v:h, s:1 }));
@@ -387,6 +393,7 @@
         { v:it.guru || '', s:2 },
         { v:it.mapel, s:2 },
         { v:it.topik, s:2 },
+        { v:it.format || 'Softcopy', s:2 },
         { v:cek('bahanAjar'), s: it.bahanAjar ? 3 : 2 },
         { v:cek('soalJawaban'), s: it.soalJawaban ? 3 : 2 },
         { v:cek('ulanganJawaban'), s: it.ulanganJawaban ? 3 : 2 },
@@ -398,11 +405,11 @@
     // Baris ringkasan di bagian bawah
     const n = items.length;
     const sumRow = [
-      '', { v:'RINGKASAN', s:2 }, '', '', '', '',
-      { f:`COUNTIF(G2:G${n+1},"✓")`, s:2 },
+      '', { v:'RINGKASAN', s:2 }, '', '', '', '', '',
       { f:`COUNTIF(H2:H${n+1},"✓")`, s:2 },
       { f:`COUNTIF(I2:I${n+1},"✓")`, s:2 },
       { f:`COUNTIF(J2:J${n+1},"✓")`, s:2 },
+      { f:`COUNTIF(K2:K${n+1},"✓")`, s:2 },
       { v:`dari ${n} materi`, s:2 }
     ];
 

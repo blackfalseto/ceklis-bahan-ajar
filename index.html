@@ -52,6 +52,14 @@
         </select>
         <datalist id="dlMapel"></datalist>
       </label>
+      <label>
+        <span>Format Bahan</span>
+        <select id="fFormat">
+          <option value="Softcopy">Softcopy</option>
+          <option value="Hardcopy">Hardcopy</option>
+          <option value="Softcopy &amp; Hardcopy">Softcopy &amp; Hardcopy</option>
+        </select>
+      </label>
       <label class="wide">
         <span>Bab / Topik Materi</span>
         <input id="fTopik" type="text" list="dlTopik" placeholder="contoh: Pecahan Senilai" autocomplete="off" required>
@@ -83,6 +91,7 @@
             <th>Nama Guru</th>
             <th>Mapel</th>
             <th>Bab / Topik</th>
+            <th class="ctr">Format</th>
             <th class="ctr">Bahan Ajar</th>
             <th class="ctr">Soal &amp; Jawaban</th>
             <th class="ctr">Ulangan &amp; Jawaban</th>
