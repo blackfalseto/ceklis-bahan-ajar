@@ -33,7 +33,7 @@
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
   function emptyItem(){
-    return { id: uid(), kelas:'', mapel:'', topik:'', catatan:'',
+    return { id: uid(), kelas:'', sekolah:'', guru:'', mapel:'', topik:'', catatan:'',
       bahanAjar:false, soalJawaban:false, ulanganJawaban:false, variasiSoalJawaban:false,
       createdAt: Date.now() };
   }
@@ -46,7 +46,7 @@
     return items.filter(it => {
       if(fk && it.kelas !== fk) return false;
       if(q){
-        const hay = (it.kelas+' '+it.mapel+' '+it.topik+' '+it.catatan).toLowerCase();
+        const hay = (it.kelas+' '+it.sekolah+' '+it.guru+' '+it.mapel+' '+it.topik+' '+it.catatan).toLowerCase();
         if(!hay.includes(q)) return false;
       }
       return true;
@@ -109,6 +109,8 @@
       <tr data-id="${it.id}">
         <td class="no">${idx+1}</td>
         <td class="kelas">${esc(it.kelas)}</td>
+        <td>${esc(it.sekolah)}</td>
+        <td>${esc(it.guru)}</td>
         <td class="mapel">${esc(it.mapel)}</td>
         <td class="topik">${esc(it.topik)}</td>
         ${CHECK_KEYS.map(k => `
@@ -135,10 +137,12 @@
     document.getElementById('formTambah').addEventListener('submit', function(e){
       e.preventDefault();
       const kelas = document.getElementById('fKelas').value;
+      const sekolah = document.getElementById('fSekolah').value.trim();
+      const guru = document.getElementById('fGuru').value.trim();
       const mapel = document.getElementById('fMapel').value.trim();
       const topik = document.getElementById('fTopik').value.trim();
-      if(!kelas || !mapel || !topik) return;
-      items.push({ ...emptyItem(), kelas, mapel, topik });
+      if(!kelas || !sekolah || !guru || !mapel || !topik) return;
+      items.push({ ...emptyItem(), kelas, sekolah, guru, mapel, topik });
       save();
       this.reset();
       renderAll();
@@ -173,7 +177,7 @@
       const tr = btn.closest('tr');
       const it = items.find(x => x.id === tr.dataset.id);
       if(!it) return;
-      if(confirm(`Hapus materi "${it.mapel} - ${it.topik}" untuk kelas ${it.kelas}?`)){
+      if(confirm(`Hapus materi "${it.mapel} - ${it.topik}" untuk kelas ${it.kelas} (${it.sekolah}, ${it.guru})?`)){
         items = items.filter(x => x.id !== it.id);
         save();
         renderAll();
@@ -348,7 +352,7 @@
 </styleSheet>`;
 
   function buildXlsx(){
-    const headers = ['No','Kelas','Mata Pelajaran','Bab / Topik',
+    const headers = ['No','Kelas','Nama Sekolah','Nama Guru','Mata Pelajaran','Bab / Topik',
       'Bahan Ajar','Soal & Jawaban','Ulangan & Jawaban','Variasi Soal & Jawaban','Catatan'];
 
     const row1 = headers.map(h => ({ v:h, s:1 }));
@@ -357,6 +361,8 @@
       return [
         { v:i+1, s:2 },
         { v:it.kelas, s:2 },
+        { v:it.sekolah || '', s:2 },
+        { v:it.guru || '', s:2 },
         { v:it.mapel, s:2 },
         { v:it.topik, s:2 },
         { v:cek('bahanAjar'), s: it.bahanAjar ? 3 : 2 },
@@ -370,11 +376,11 @@
     // Baris ringkasan di bagian bawah
     const n = items.length;
     const sumRow = [
-      '', { v:'RINGKASAN', s:2 }, '', '',
-      { f:`COUNTIF(E2:E${n+1},"✓")`, s:2 },
-      { f:`COUNTIF(F2:F${n+1},"✓")`, s:2 },
+      '', { v:'RINGKASAN', s:2 }, '', '', '', '',
       { f:`COUNTIF(G2:G${n+1},"✓")`, s:2 },
       { f:`COUNTIF(H2:H${n+1},"✓")`, s:2 },
+      { f:`COUNTIF(I2:I${n+1},"✓")`, s:2 },
+      { f:`COUNTIF(J2:J${n+1},"✓")`, s:2 },
       { v:`dari ${n} materi`, s:2 }
     ];
 
