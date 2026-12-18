@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceklis Bahan Ajar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">✓</div>
+    <div>
+      <h1>Ceklis Bahan Ajar</h1>
+      <p>Pantau kelengkapan bahan ajar tiap kelas, lalu ekspor ke Excel.</p>
+    </div>
+  </div>
+  <button id="btnExport" class="btn primary">⬇ Export XLSX</button>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Tambah Materi</h2>
+    <form id="formTambah" class="form-grid">
+      <label>
+        <span>Kelas</span>
+        <select id="fKelas" required>
+          <option value="">Pilih kelas</option>
+          <option>SD 1</option><option>SD 2</option><option>SD 3</option>
+          <option>SD 4</option><option>SD 5</option><option>SD 6</option>
+          <option>SMP 7</option><option>SMP 8</option><option>SMP 9</option>
+          <option>SMA 10</option><option>SMA 11</option><option>SMA 12</option>
+          <option>TK</option><option>Lainnya</option>
+        </select>
+      </label>
+      <label>
+        <span>Mata Pelajaran</span>
+        <input id="fMapel" type="text" placeholder="contoh: Matematika" required>
+      </label>
+      <label class="wide">
+        <span>Bab / Topik Materi</span>
+        <input id="fTopik" type="text" placeholder="contoh: Pecahan Senilai" required>
+      </label>
+      <div class="wide actions">
+        <button type="submit" class="btn primary">+ Tambah</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="summary" id="summary"></section>
+
+  <section class="card">
+    <div class="toolbar">
+      <h2>Daftar Ceklis</h2>
+      <div class="filters">
+        <select id="filterKelas"><option value="">Semua Kelas</option></select>
+        <input id="filterCari" type="search" placeholder="Cari mapel / bab...">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="tabelCeklis">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Kelas</th>
+            <th>Mapel</th>
+            <th>Bab / Topik</th>
+            <th class="ctr">Bahan Ajar</th>
+            <th class="ctr">Soal &amp; Jawaban</th>
+            <th class="ctr">Ulangan &amp; Jawaban</th>
+            <th class="ctr">Variasi Soal &amp; Jawaban</th>
+            <th>Catatan</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="emptyState" class="empty">Belum ada data. Tambahkan materi di atas untuk mulai mengecek.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Data tersimpan otomatis di browser ini (localStorage).</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
