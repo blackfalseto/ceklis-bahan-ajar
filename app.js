@@ -126,14 +126,23 @@
       </tr>`).join('');
   }
 
+  const SEED = { dlSekolah:['Penabur'], dlGuru:['Kabul'] };
   function renderDatalists(){
-    const map = { dlSekolah:'sekolah', dlGuru:'guru', dlMapel:'mapel', dlTopik:'topik' };
+    const map = { dlSekolah:'sekolah', dlGuru:'guru', dlTopik:'topik' };
     Object.keys(map).forEach(id => {
       const el = document.getElementById(id);
       if(!el) return;
-      const vals = Array.from(new Set(items.map(i => (i[map[id]]||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'id'));
+      const vals = Array.from(new Set([...(SEED[id]||[]), ...items.map(i => (i[map[id]]||'').trim())].filter(Boolean))).sort((a,b)=>a.localeCompare(b,'id'));
       el.innerHTML = vals.map(v => `<option value="${esc(v)}"></option>`).join('');
     });
+    // Mapel select: Matematika & Fisika + nilai yang pernah tersimpan
+    const sel = document.getElementById('fMapel');
+    if(sel){
+      const base = ['Matematika','Fisika'];
+      const extra = Array.from(new Set(items.map(i => (i.mapel||'').trim()).filter(Boolean))).filter(v => !base.includes(v)).sort((a,b)=>a.localeCompare(b,'id'));
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">Pilih mapel</option>' + [...base, ...extra].map(v => `<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
+    }
   }
 
   function renderAll(){
