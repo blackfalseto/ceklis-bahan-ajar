@@ -107,17 +107,17 @@
 
     tbody.innerHTML = list.map((it, idx) => `
       <tr data-id="${it.id}">
-        <td class="no">${idx+1}</td>
-        <td class="kelas">${esc(it.kelas)}</td>
-        <td>${esc(it.sekolah)}</td>
-        <td>${esc(it.guru)}</td>
-        <td class="mapel">${esc(it.mapel)}</td>
-        <td class="topik">${esc(it.topik)}</td>
+        <td class="no" data-label="No">${idx+1}</td>
+        <td class="kelas" data-label="Kelas">${esc(it.kelas)}</td>
+        <td data-label="Sekolah">${esc(it.sekolah)}</td>
+        <td data-label="Guru">${esc(it.guru)}</td>
+        <td class="mapel" data-label="Mapel">${esc(it.mapel)}</td>
+        <td class="topik" data-label="Bab / Topik">${esc(it.topik)}</td>
         ${CHECK_KEYS.map(k => `
-          <td class="ctr">
+          <td class="ctr" data-label="${esc(FIELDS[k])}">
             <input type="checkbox" class="chk" data-field="${k}" ${it[k]?'checked':''} aria-label="${esc(FIELDS[k])}">
           </td>`).join('')}
-        <td class="catatan">
+        <td class="catatan" data-label="Catatan">
           <input type="text" data-field="catatan" value="${esc(it.catatan)}" placeholder="catatan...">
         </td>
         <td class="ctr">
