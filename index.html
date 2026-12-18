@@ -35,19 +35,23 @@
       </label>
       <label>
         <span>Nama Sekolah</span>
-        <input id="fSekolah" type="text" placeholder="contoh: SDN Cikumpa" required>
+        <input id="fSekolah" type="text" list="dlSekolah" placeholder="contoh: SDN Cikumpa" autocomplete="off" required>
+        <datalist id="dlSekolah"></datalist>
       </label>
       <label>
         <span>Nama Guru</span>
-        <input id="fGuru" type="text" placeholder="contoh: Bu Sari" required>
+        <input id="fGuru" type="text" list="dlGuru" placeholder="contoh: Bu Sari" autocomplete="off" required>
+        <datalist id="dlGuru"></datalist>
       </label>
       <label>
         <span>Mata Pelajaran</span>
-        <input id="fMapel" type="text" placeholder="contoh: Matematika" required>
+        <input id="fMapel" type="text" list="dlMapel" placeholder="contoh: Matematika" autocomplete="off" required>
+        <datalist id="dlMapel"></datalist>
       </label>
       <label class="wide">
         <span>Bab / Topik Materi</span>
-        <input id="fTopik" type="text" placeholder="contoh: Pecahan Senilai" required>
+        <input id="fTopik" type="text" list="dlTopik" placeholder="contoh: Pecahan Senilai" autocomplete="off" required>
+        <datalist id="dlTopik"></datalist>
       </label>
       <div class="wide actions">
         <button type="submit" class="btn primary">+ Tambah</button>

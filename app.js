@@ -126,8 +126,19 @@
       </tr>`).join('');
   }
 
+  function renderDatalists(){
+    const map = { dlSekolah:'sekolah', dlGuru:'guru', dlMapel:'mapel', dlTopik:'topik' };
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      const vals = Array.from(new Set(items.map(i => (i[map[id]]||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'id'));
+      el.innerHTML = vals.map(v => `<option value="${esc(v)}"></option>`).join('');
+    });
+  }
+
   function renderAll(){
     renderFilterOptions();
+    renderDatalists();
     renderSummary();
     renderTable();
   }
