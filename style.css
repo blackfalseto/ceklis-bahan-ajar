@@ -169,7 +169,7 @@ td.catatan input{min-width:180px; padding:7px 9px; border-radius:8px}
   /* Baris 4 komponen ceklis jadi grid 2x2 */
   tbody td.ctr{
     display:inline-flex; flex-direction:column; align-items:center; gap:5px;
-    width:calc(50% - 5px); margin:6px 5px 0 0; padding:9px 4px;
+    width:calc(50% - 9px); margin:6px 4px 0 0; padding:8px 4px;
     border:1px solid var(--line); border-radius:11px; background:#fafbff;
     vertical-align:top;
   }
@@ -179,14 +179,14 @@ td.catatan input{min-width:180px; padding:7px 9px; border-radius:8px}
     min-height:22px; display:flex; align-items:center; justify-content:center;
   }
   tbody td.ctr .chk{order:1; width:28px; height:28px; border-radius:8px}
-  tbody td.ctr:has(.chk:checked){background:var(--ok-soft); border-color:#bfe8cd}
-  tbody td.ctr:has(.chk:checked)::before{color:#15803d}
+  tbody td.ctr.on{background:var(--ok-soft); border-color:#bfe8cd}
+  tbody td.ctr.on::before{color:#15803d}
 
   tbody td.catatan{display:block; text-align:left; margin-top:10px}
   tbody td.catatan::before{display:block; margin-bottom:5px}
   tbody td.catatan input{min-width:0; width:100%; padding:10px 11px; font-size:14px}
 
-  tbody td:last-child{display:block; text-align:left; padding-top:10px; margin-top:4px}
+  tbody td:last-child{display:block; width:100%; text-align:left; padding-top:10px; margin-top:4px}
   tbody td:last-child::before{content:none}
   tbody td:last-child .btn{width:100%; padding:10px; font-size:13.5px; border-radius:11px}
 

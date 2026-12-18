@@ -114,7 +114,7 @@
         <td class="mapel" data-label="Mapel">${esc(it.mapel)}</td>
         <td class="topik" data-label="Bab / Topik">${esc(it.topik)}</td>
         ${CHECK_KEYS.map(k => `
-          <td class="ctr" data-label="${esc(FIELDS[k])}">
+          <td class="ctr${it[k]?' on':''}" data-label="${esc(FIELDS[k])}">
             <input type="checkbox" class="chk" data-field="${k}" ${it[k]?'checked':''} aria-label="${esc(FIELDS[k])}">
           </td>`).join('')}
         <td class="catatan" data-label="Catatan">
@@ -155,8 +155,10 @@
       if(!it) return;
       const field = e.target.dataset.field;
       if(!field) return;
-      if(e.target.type === 'checkbox') it[field] = e.target.checked;
-      else it[field] = e.target.value;
+      if(e.target.type === 'checkbox'){
+        it[field] = e.target.checked;
+        e.target.closest('td').classList.toggle('on', e.target.checked);
+      } else it[field] = e.target.value;
       save();
       renderSummary();
     });
