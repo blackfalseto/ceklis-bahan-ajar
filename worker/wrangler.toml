@@ -1,0 +1,7 @@
+name = "ceklis-bahan-ajar-api"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+[[kv_namespaces]]
+binding = "CEKLIS_KV"
+id = "isi-setelah-dibuat"

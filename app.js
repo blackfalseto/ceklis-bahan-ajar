@@ -23,6 +23,82 @@
   }
   function save(){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }catch(e){}
+    queueSync();
+  }
+
+  // ---------- Sinkronisasi cloud (semua orang melihat data yang sama) ----------
+  const API = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a289913a9950e0';
+  let syncTimer = null;
+
+  function setStatus(text, busy){
+    const el = document.getElementById('syncStatus');
+    if(!el) return;
+    el.textContent = text;
+    el.classList.toggle('busy', !!busy);
+  }
+
+  function norm(arr){
+    return arr.slice().sort((x,y)=>String(x.id).localeCompare(String(y.id))).map(x => ({...x}));
+  }
+
+  function mergeRemote(local, remote){
+    const byId = new Map(local.map(x => [x.id, x]));
+    for(const r of remote){
+      if(!r || !r.id) continue;
+      const cur = byId.get(r.id);
+      if(!cur) { byId.set(r.id, r); continue; }
+      const lt = cur.updatedAt || cur.createdAt || 0;
+      const rt = r.updatedAt || r.createdAt || 0;
+      if(rt >= lt) byId.set(r.id, { ...cur, ...r });
+    }
+    return Array.from(byId.values());
+  }
+
+  async function pullRemote(apply){
+    try{
+      const res = await fetch(API, {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      const remote = (data && data.data && Array.isArray(data.data.items)) ? data.data.items : [];
+      if(apply){
+        const merged = mergeRemote(items, remote);
+        if(JSON.stringify(norm(merged)) !== JSON.stringify(norm(items))){
+          items = merged;
+          try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }catch(e){}
+          renderAll();
+        }
+      }
+      setStatus('Tersinkron - semua orang melihat data ini', false);
+    }catch(e){
+      setStatus('Offline - data hanya di perangkat ini', false);
+    }
+  }
+
+  async function pushRemote(){
+    try{
+      // ambil dulu data terbaru agar perubahan pengguna lain tidak tertimpa
+      try{
+        const r = await fetch(API, {cache:'no-store'});
+        if(r.ok){
+          const d = await r.json();
+          const remote = (d && d.data && Array.isArray(d.data.items)) ? d.data.items : [];
+          items = mergeRemote(items, remote);
+          try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }catch(e){}
+        }
+      }catch(e){}
+      const body = JSON.stringify({ name:'ceklis-bahan-ajar', data:{ items } });
+      const res = await fetch(API, {method:'PUT', headers:{'Content-Type':'application/json'}, body});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      setStatus('Tersinkron - semua orang melihat data ini', false);
+    }catch(e){
+      setStatus('Gagal sinkron - coba lagi nanti', false);
+    }
+  }
+
+  function queueSync(){
+    clearTimeout(syncTimer);
+    setStatus('Menyimpan...', true);
+    syncTimer = setTimeout(pushRemote, 900);
   }
 
   // ---------- Helpers ----------
@@ -185,6 +261,7 @@
         it[field] = e.target.checked;
         e.target.closest('td').classList.toggle('on', e.target.checked);
       } else it[field] = e.target.value;
+      it.updatedAt = Date.now();
       save();
       renderSummary();
     });
@@ -196,7 +273,7 @@
       const it = items.find(x => x.id === tr.dataset.id);
       if(!it) return;
       const field = e.target.dataset.field;
-      if(field) { it[field] = e.target.value; save(); }
+      if(field) { it[field] = e.target.value; it.updatedAt = Date.now(); save(); }
     });
 
     document.getElementById('tbody').addEventListener('click', function(e){
@@ -474,5 +551,11 @@
   document.addEventListener('DOMContentLoaded', function(){
     bindEvents();
     renderAll();
+    setStatus('Memuat data bersama...', true);
+    pullRemote(true);
+    setInterval(() => pullRemote(true), 15000);
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'visible') pullRemote(true);
+    });
   });
 })();
