@@ -144,23 +144,37 @@
     const pct = totalCells ? Math.round(doneCells/totalCells*100) : 0;
     const lengkap = items.filter(it => CHECK_KEYS.every(k=>it[k])).length;
 
-    document.getElementById('summary').innerHTML = `
-      <div class="stat">
-        <div class="label">Total Materi</div>
-        <div class="value">${total}</div>
-        <div class="sub">${lengkap} materi lengkap semua komponen</div>
-      </div>
-      <div class="stat">
-        <div class="label">Kelengkapan</div>
-        <div class="value">${pct}%</div>
-        <div class="sub">${doneCells} dari ${totalCells} komponen terceklis</div>
-        <div class="progress"><i style="width:${pct}%"></i></div>
-      </div>
-      <div class="stat">
-        <div class="label">Belum Lengkap</div>
-        <div class="value">${total - lengkap}</div>
-        <div class="sub">masih ada komponen kosong</div>
-      </div>`;
+    const sum = document.getElementById('summary');
+    if(!sum.dataset.built){
+      sum.dataset.built = '1';
+      sum.innerHTML = `
+        <div class="stat">
+          <div class="label">Total Materi</div>
+          <div class="value" id="statTotal">0</div>
+          <div class="sub"><span id="statLengkap">0</span> materi lengkap semua komponen</div>
+        </div>
+        <div class="stat">
+          <div class="label">Kelengkapan</div>
+          <div class="value" id="statPct">0%</div>
+          <div class="sub"><span id="statCells">0</span> dari <span id="statCellsTotal">0</span> komponen terceklis</div>
+          <div class="progress"><i id="statBar"></i></div>
+        </div>
+        <div class="stat">
+          <div class="label">Belum Lengkap</div>
+          <div class="value" id="statKurang">0</div>
+          <div class="sub">masih ada komponen kosong</div>
+        </div>`;
+    }
+    const D3M = window.D3Motion;
+    if(D3M){
+      D3M.countTo(document.getElementById('statTotal'), total, {dur:700});
+      D3M.countTo(document.getElementById('statPct'), pct, {dur:800, suffix:'%'});
+      D3M.countTo(document.getElementById('statKurang'), total - lengkap, {dur:700});
+      D3M.countTo(document.getElementById('statLengkap'), lengkap, {dur:700});
+      D3M.countTo(document.getElementById('statCells'), doneCells, {dur:800});
+      document.getElementById('statCellsTotal').textContent = totalCells;
+    }
+    document.getElementById('statBar').style.width = pct + '%';
   }
 
   function renderTable(){
@@ -231,6 +245,14 @@
     renderDatalists();
     renderSummary();
     renderTable();
+    if(window.D3Motion){
+      D3Motion.reveal(document);
+      D3Motion.magnetic(document.getElementById('btnExport'));
+      document.querySelectorAll('#tbody tr').forEach((tr, i) => {
+        tr.style.transitionDelay = Math.min(i * 30, 240) + 'ms';
+        tr.classList.add('row-in');
+      });
+    }
   }
 
   // ---------- Events ----------
@@ -260,6 +282,7 @@
       if(e.target.type === 'checkbox'){
         it[field] = e.target.checked;
         e.target.closest('td').classList.toggle('on', e.target.checked);
+        if(window.D3Motion) D3Motion.pop(e.target);
       } else it[field] = e.target.value;
       it.updatedAt = Date.now();
       save();
